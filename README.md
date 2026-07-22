@@ -345,13 +345,6 @@ Kami menerima kontribusi! Berikut cara:
 
 MIT License - Bebas digunakan untuk tujuan apapun (komersial/non-komersial)
 
-## 👨‍💻 Pengembang
-
-**Rafaela Nadianti**
-- Program Studi: Informatika
-- Institusi: [Sesuaikan sesuai institusi Anda]
-- Project: Skripsi - Gamelan AR WebAR Application
-
 ## 📞 Support & Feedback
 
 - 🐛 **Report Bug**: Buka issue di [GitHub Issues](https://github.com/raffael25/website-AR-alat-musik/issues)

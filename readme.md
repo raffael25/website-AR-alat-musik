@@ -1,15 +1,16 @@
-# cara jalankan
-Install dependency
+```bash
+# install
 npm install
 
-Menjalankan project
+# jalankan dev server
 npm run dev
 
-Build project
+# build untuk produksi
 npm run build
 
-Preview hasil build
+# preview hasil build
 npm run preview
+```
 
 **Tutorial Deploy Online**
 
@@ -24,19 +25,7 @@ npm run preview
 
 - **Langkah cepat (lokal -> build -> cek):**
 
-```bash
-# install
-npm install
 
-# jalankan dev server
-npm run dev
-
-# build untuk produksi
-npm run build
-
-# preview hasil build
-npm run preview
-```
 
 - **Catatan:**
 	- Project ini menggunakan Vite; hasil produksi ada di folder `dist` setelah `npm run build`.

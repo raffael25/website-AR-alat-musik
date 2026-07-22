@@ -74,6 +74,11 @@ export async function startAR() {
 
   rendererInstance = renderer;
 
+  // Fix THREE.js compatibility (outputEncoding deprecated)
+  if (renderer) {
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+  }
+
   // Cahaya utama
 const directionalLight = new THREE.DirectionalLight(0xffffff, 1.5);
 directionalLight.position.set(2, 4, 3);

@@ -1,0 +1,177 @@
+================================================================================
+STRUKTUR PROJECT: GAMELAN AR - Website AR Alat Musik Gamelan
+================================================================================
+
+📂 ROOT PROJECT
+│
+├── 📄 index.html              → File HTML utama (entry point aplikasi)
+├── 📄 package.json            → Konfigurasi npm & dependencies
+├── 📄 package-lock.json       → Lock file untuk dependencies
+├── 📄 readme.md               → Dokumentasi project
+├── 📄 struktur.txt            → File ini (penjelasan struktur)
+│
+├── 📁 public/                 → Asset statis yang tidak diproses
+│   ├── 📁 assets/
+│   │   ├── 📁 audio/          → File audio alat musik gamelan (MP3)
+│   │   │   ├── bonang_barung.mp3
+│   │   │   ├── bonang_penerus.mp3
+│   │   │   ├── demung.mp3
+│   │   │   ├── gambang.mp3
+│   │   │   ├── gender.mp3
+│   │   │   ├── gong.mp3
+│   │   │   ├── kendang.mp3
+│   │   │   ├── kenong.mp3
+│   │   │   ├── kethuk.mp3
+│   │   │   ├── peking.mp3
+│   │   │   ├── rebab.mp3
+│   │   │   ├── saron.mp3
+│   │   │   ├── siter.mp3
+│   │   │   └── slenthem.mp3
+│   │   │
+│   │   ├── 📁 models/         → File 3D model (GLB format) untuk setiap alat musik
+│   │   │   ├── bonang_barung.glb
+│   │   │   ├── bonang_penerus.glb
+│   │   │   ├── demung.glb
+│   │   │   ├── gambang.glb
+│   │   │   ├── gender.glb
+│   │   │   ├── gong.glb
+│   │   │   ├── kendang.glb
+│   │   │   ├── kenong.glb
+│   │   │   ├── kethuk.glb
+│   │   │   ├── peking.glb
+│   │   │   ├── rebab.glb
+│   │   │   ├── saron.glb
+│   │   │   ├── siter.glb
+│   │   │   └── slenthem.glb
+│   │   │
+│   │   └── 📁 targets/        → File target untuk AR marker detection
+│   │       └── targets.mind   → Mind AR target file (landmark untuk deteksi)
+│   │
+│   ├── 📄 hero.png            → Gambar hero/banner website
+│
+├── 📁 src/                    → Source code aplikasi (JavaScript)
+│   ├── 📄 main.js             → Entry point aplikasi (setup webpack/Vite)
+│   ├── 📄 App.js              → Komponen utama aplikasi
+│   ├── 📄 style.css           → Stylesheet global
+│   │
+│   ├── 📁 ar/                 → Module AR (Augmented Reality)
+│   │   ├── ARManager.js       → Manager untuk AR scene, camera, renderer
+│   │   ├── AudioManager.js    → Manager untuk audio/sound alat musik
+│   │   └── ModelManager.js    → Manager untuk load dan display 3D model
+│   │
+│   ├── 📁 data/               → Data statis
+│   │   └── MarkerData.js      → Data marker, metadata alat musik gamelan
+│   │
+│   └── 📁 ui/                 → Komponen UI
+│       ├── AROverlay.js       → UI overlay di atas AR view
+│       ├── Home.js            → Halaman home/menu utama
+│       ├── InfoPanel.js       → Panel informasi alat musik
+│       ├── Loading.js         → Loading screen
+│       └── Modal.js           → Component modal dialog
+│
+├── 📁 dist/                   → Output build production (auto-generated)
+│   ├── index.html
+│   ├── assets/
+│   │   ├── index-*.css
+│   │   └── index-*.js
+│   └── [static files]
+│
+├── 📁 node_modules/           → Installed dependencies (auto-generated)
+│
+├── 📁 .github/
+│   └── workflows/
+│       └── deploy-pages.yml   → CI/CD workflow untuk auto-deploy ke GitHub Pages
+│
+└── 📄 .gitignore              → File untuk ignore saat git commit
+
+
+================================================================================
+PENJELASAN DEPENDENCIES (package.json)
+================================================================================
+
+Dependencies Utama:
+  • mind-ar (v1.2.5)    → Library untuk marker-based AR menggunakan vision AI
+  • three (v0.152.2)    → 3D graphics library untuk render model GLB
+
+Dev Dependencies:
+  • vite (v8.1.1)       → Build tool modern yang cepat (pengganti webpack)
+
+Node Version: v20.x
+
+
+================================================================================
+FLOW APLIKASI
+================================================================================
+
+1. USER AKSES WEBSITE
+   ↓
+2. HTML LOAD (index.html)
+   ↓
+3. main.js INITIALIZE APP
+   ↓
+4. App.js SETUP UI & AR
+   ├── Home.js     → Tampilkan menu
+   ├── Loading.js  → Loading screen
+   │
+5. CAMERA PERMISSION (akses kamera)
+   ↓
+6. ARManager.js START AR SESSION
+   ├── Initialize THREE.js scene
+   ├── Setup camera & renderer
+   ├── Load targets.mind untuk marker detection
+   │
+7. USER POINT KAMERA KE MARKER
+   ↓
+8. MindAR DETECT MARKER
+   ↓
+9. ModelManager.js LOAD 3D MODEL
+   ├── Fetch model dari /public/assets/models/
+   ├── Display di AR scene
+   │
+10. USER INTERACT (tap/click)
+    ├── AudioManager.js PLAY SOUND
+    ├── AROverlay.js SHOW INFO
+    ├── InfoPanel.js TAMPILKAN DETAIL
+
+
+================================================================================
+ALAT MUSIK YANG DIDUKUNG
+================================================================================
+
+1. Bonang Barung    - Gong kecil dalam gamut tinggi
+2. Bonang Penerus   - Gong kecil dalam gamut rendah
+3. Demung           - Bilah metalik, nada dalam/rendah
+4. Gambang          - Alat pukul kayu
+5. Gender           - Bilah metalik dengan resonator
+6. Gong             - Gong besar penting
+7. Kendang          - Drum berbentuk silinder
+8. Kenong           - Gong medium
+9. Kethuk           - Gong untuk pola ritme
+10. Peking          - Gong kecil nada tinggi
+11. Rebab           - Alat gesek (biola tradisional)
+12. Saron           - Bilah metalik gamut terendah
+13. Siter           - Alat petik tradisional
+14. Slenthem        - Bilah metalik dengan resonator besar
+
+
+================================================================================
+BUILD & DEPLOYMENT
+================================================================================
+
+LOCAL DEVELOPMENT:
+  npm run dev         → Start dev server (Vite) di http://localhost:5173
+
+BUILD PRODUCTION:
+  npm run build       → Build optimized files ke /dist folder
+
+DEPLOYMENT:
+  • GitHub Pages      → Auto-deploy via workflow (deploy-pages.yml)
+  • Netlify/Vercel    → Connect repo, auto-build & deploy
+
+PUBLIC ACCESS:
+  • WiFi Lokal        → http://[IP]:8000 (jaringan sama)
+  • Internet          → https://ninety-pugs-change.loca.lt (temporary)
+  • Permanent         → GitHub Pages atau Netlify URL
+
+
+================================================================================

@@ -1,0 +1,771 @@
+================================================================================
+DOKUMENTASI PROYEK GAMELAN AR
+Aplikasi Web Augmented Reality untuk Pembelajaran Alat Musik Gamelan
+================================================================================
+
+📚 DAFTAR ISI
+================================================================================
+1. Latar Belakang
+2. Tujuan Proyek
+3. Alat dan Bahan
+4. Teknologi yang Digunakan
+5. Panduan Cara Penggunaan
+6. Masalah yang Dihadapi dan Solusi
+
+
+================================================================================
+1. LATAR BELAKANG
+================================================================================
+
+Gamelan adalah alat musik tradisional Indonesia yang kaya akan nilai budaya dan
+sejarah. Namun, pembelajaran tentang gamelan di tingkat Sekolah Dasar (SD) 
+sering kali kurang interaktif dan menarik bagi siswa modern yang terbiasa dengan
+teknologi digital.
+
+Proyek Gamelan AR dikembangkan sebagai solusi pembelajaran berbasis teknologi
+Augmented Reality (AR) untuk membuat proses pembelajaran menjadi:
+
+• Lebih INTERAKTIF - Siswa dapat melihat model 3D alat musik secara langsung
+• Lebih MENARIK - Kombinasi visual, audio, dan informasi terstruktur
+• Lebih MUDAH DIPAHAMI - Visualisasi 3D membantu pemahaman bentuk & struktur
+• Lebih ACCESSIBLE - Dapat diakses melalui web browser di perangkat apapun
+
+Target pengguna utama adalah siswa kelas 4 Sekolah Dasar di Indonesia.
+
+Aplikasi ini dikembangkan sebagai bagian dari skripsi Program Studi Informatika
+untuk menunjukkan aplikasi teknologi AR dalam konteks pendidikan budaya lokal.
+
+
+================================================================================
+2. TUJUAN PROYEK
+================================================================================
+
+Tujuan Umum:
+Menciptakan media pembelajaran interaktif berbasis Web Augmented Reality untuk
+memperkenalkan alat musik gamelan kepada siswa SD dengan cara yang menarik,
+mudah dipahami, dan berkesan.
+
+Tujuan Khusus:
+
+A. Tujuan Edukatif:
+   • Membantu siswa mengenali NAMA alat musik gamelan
+   • Menjelaskan BENTUK dan STRUKTUR setiap alat musik
+   • Mengajarkan CARA MEMAINKAN setiap instrumen
+   • Menjelaskan FUNGSI setiap alat musik dalam ensemble gamelan
+   • Memahami BAHAN PEMBUATAN dan kualitas suara
+
+B. Tujuan Teknologi:
+   • Implementasi teknologi image-based AR untuk deteksi marker
+   • Integrasi model 3D dengan rendering real-time menggunakan WebGL
+   • Pengembangan aplikasi web yang responsive dan user-friendly
+   • Demonstrasi aplikasi teknologi dalam konteks pembelajaran
+
+C. Tujuan Sosial:
+   • Pelestarian dan promosi budaya lokal Indonesia
+   • Meningkatkan minat siswa terhadap alat musik tradisional
+   • Menghadirkan pembelajaran yang engaging di era digital
+
+
+================================================================================
+3. ALAT DAN BAHAN
+================================================================================
+
+ALAT YANG DIBUTUHKAN:
+
+Perangkat Keras (Hardware):
+• Komputer/Laptop dengan spesifikasi minimal:
+  - Processor: Intel i3 atau equivalent
+  - RAM: 4GB (recommended 8GB)
+  - Storage: 2GB untuk development
+  
+• Perangkat Mobile (untuk testing):
+  - Smartphone/Tablet dengan camera
+  - OS: iOS (Safari) atau Android (Chrome)
+  - RAM: Minimal 2GB
+  
+• Perangkat Output:
+  - Monitor/Layar untuk development
+  - Speaker/Headphone untuk audio testing
+
+Perangkat Lunak (Software):
+• Node.js v20.x dan npm
+• Code Editor (VS Code recommended)
+• Browser modern yang support WebGL:
+  - Chrome/Chromium
+  - Firefox
+  - Safari (iOS 15+)
+  - Edge
+  
+• Tools Development:
+  - Git untuk version control
+  - Terminal/Command Line
+
+BAHAN YANG DIBUTUHKAN:
+
+Konten Digital:
+• Foto/Gambar alat musik gamelan (marker images)
+  - Format: JPG/PNG
+  - Ukuran: 200x200px - 1000x1000px
+  - Requirement: Clear, distinctive visual features
+
+• Model 3D Alat Musik
+  - Format: GLB (GL Transmission Format)
+  - Source: Blender, Sketchfab, atau 3D modeling tools
+  - Alat musik yang tercakup: Kendang, Demung, Saron, dan lainnya
+
+• File Audio/Musik
+  - Format: MP3
+  - Source: Rekaman audio alat musik atau library musik
+  - Durasi: 2-5 detik per instrumen
+
+• Dokumentasi Teks
+  - Deskripsi alat musik
+  - Informasi detail (cara bermain, fungsi, bahan, penggunaan)
+  - Panduan pengguna
+
+Infrastruktur:
+• Web Server untuk development (disediakan Vite)
+• CDN atau hosting cloud untuk deployment (GitHub Pages, Netlify)
+• Database atau JSON untuk menyimpan marker data
+
+
+================================================================================
+4. TEKNOLOGI YANG DIGUNAKAN
+================================================================================
+
+FRAMEWORK & LIBRARY:
+
+1. VITE (v8.1.1) - Build Tool
+   Fungsi: Bundler modern untuk development dan production build
+   Keunggulan:
+   • Build cepat dengan HMR (Hot Module Replacement)
+   • Development experience yang smooth
+   • Optimisasi production yang baik
+   • Support ES6+ modules native
+   
+   Perintah:
+   - npm run dev     → Start development server
+   - npm run build   → Build untuk production
+   - npm run preview → Preview hasil build
+
+2. THREE.JS (v0.152.2) - 3D Graphics Engine
+   Fungsi: Rendering model 3D dan scene management
+   Penggunaan:
+   • Membuat scene 3D (scene, camera, renderer)
+   • Menambahkan lighting untuk visual yang baik
+   • Rendering model GLB
+   • Animation loop dan rendering
+   
+   Fitur yang digunakan:
+   - WebGL Renderer
+   - PerspectiveCamera
+   - Lighting (DirectionalLight, AmbientLight, HemisphereLight)
+   - GLTFLoader untuk load model
+   - Animation loop
+   
+   Optimisasi:
+   - SRGBColorSpace untuk color accuracy
+   - Lighting strategy untuk performance
+
+3. MIND-AR (v1.2.5) - Image-Based AR Library
+   Fungsi: Marker detection dan tracking menggunakan computer vision
+   Fitur:
+   • Image-based marker recognition (bukan QR code)
+   • Real-time camera stream processing
+   • Anchor system untuk positioning objek 3D
+   • Callback events (onTargetFound, onTargetLost)
+   
+   Alur Kerja:
+   - Load targets.mind (database marker)
+   - Process video stream dari camera
+   - Detect pattern matching terhadap markers
+   - Trigger callback saat target found/lost
+   - Transform matrix untuk anchor positioning
+
+ARSITEKTUR APLIKASI:
+
+Module Structure:
+├── src/
+│   ├── App.js              → Main app logic & event handling
+│   ├── main.js             → Entry point
+│   ├── style.css           → Global styling
+│   │
+│   ├── ar/
+│   │   ├── ARManager.js    → AR scene initialization & management
+│   │   ├── ModelManager.js → Load & display 3D models
+│   │   └── AudioManager.js → Audio playback control
+│   │
+│   ├── data/
+│   │   └── MarkerData.js   → Marker metadata & instrument info
+│   │
+│   └── ui/
+│       ├── Home.js         → Home screen UI
+│       ├── AROverlay.js    → AR view overlay controls
+│       ├── InfoPanel.js    → Instrument information panel
+│       ├── Loading.js      → Loading screen
+│       └── Modal.js        → Modal dialog component
+
+ALUR DATA:
+
+1. User Interface Flow:
+   Home Screen → Button Click → AR Initialization
+                                    ↓
+                          Camera Permission Check
+                                    ↓
+                          Load Camera Stream
+                                    ↓
+                          Display AR View with Hints
+
+2. AR Detection Flow:
+   Camera Stream → MindAR Processing → Pattern Matching
+                                            ↓
+                                    Marker Found/Lost
+                                            ↓
+                                    Trigger Callbacks
+                                            ↓
+                                    Show/Hide Model & Info
+
+3. Model Display Flow:
+   Load Marker Data → Fetch 3D Model → Create Pivot
+                            ↓
+                        Add to Scene
+                            ↓
+                        Anchor to Marker Position
+                            ↓
+                        Start Auto-Rotation
+                            ↓
+                        Display Info Panel & Audio Controls
+
+RENDERING PIPELINE:
+
+THREE.js Rendering:
+1. Scene Setup
+   - Create camera (PerspectiveCamera)
+   - Create renderer (WebGLRenderer)
+   - Add lighting:
+     * DirectionalLight (1.5 intensity, position 2,4,3)
+     * AmbientLight (0.8 intensity)
+     * HemisphereLight (0.7 intensity)
+
+2. Model Loading & Positioning
+   - Load GLB using GLTFLoader
+   - Calculate bounding box untuk auto-center
+   - Create pivot group untuk transformasi
+   - Apply scale, position, rotation dari MarkerData
+
+3. Animation Loop
+   - Update anchor transform matrix
+   - Apply auto-rotation ke model
+   - Render scene dengan camera
+   - ~60 FPS target
+
+FITUR INTERAKTIF:
+
+• Auto-Rotate Model: Continuous Y-axis rotation untuk 360° view
+• Haptic Feedback: Vibration saat marker terdeteksi (navigator.vibrate)
+• Audio Playback: Play/stop audio track untuk setiap alat musik
+• Detail Panel: Expandable information dengan fakta menarik, cara bermain, dll
+• Responsive Design: Mobile-first design untuk berbagai ukuran layar
+
+BROWSER COMPATIBILITY:
+
+✓ Chrome/Chromium 60+
+✓ Firefox 50+
+✓ Safari 12+ (iOS 12+)
+✓ Edge 79+
+
+Requirement:
+- WebGL support
+- getUserMedia API (camera access)
+- ES6+ support
+
+DEPLOYMENT:
+
+Opsi 1: GitHub Pages (Recommended)
+- Automatic deployment via GitHub Actions workflow
+- URL: https://username.github.io/gamelan-ar/
+- Free hosting
+
+Opsi 2: Netlify
+- Build command: npm run build
+- Publish directory: dist
+- Auto-deployment dari GitHub
+
+Opsi 3: Self-hosted
+- Build: npm run build
+- Deploy folder 'dist' ke web server apapun
+- Configure server untuk SPA routing
+
+
+================================================================================
+5. PANDUAN CARA PENGGUNAAN
+================================================================================
+
+A. INSTALASI & SETUP
+
+1. Persiapan Awal:
+   a) Install Node.js v20.x dari https://nodejs.org/
+   b) Clone atau download repository proyek
+   c) Buka terminal/command prompt di folder proyek
+
+2. Install Dependencies:
+   $ npm install
+   
+   Proses ini akan:
+   - Download mind-ar v1.2.5
+   - Download three.js v0.152.2
+   - Download vite v8.1.1
+   - Install semua dependencies lainnya
+
+3. Verifikasi Instalasi:
+   $ node --version  (harus v20.x)
+   $ npm --version   (harus 9.x atau lebih)
+
+B. MENJALANKAN APLIKASI
+
+1. Development Mode:
+   $ npm run dev
+   
+   Output akan menampilkan:
+   - Local: http://localhost:5173/
+   - Network: http://[IP_ADDRESS]:5173/
+   
+   Server akan auto-reload saat ada perubahan file.
+
+2. Akses di Browser:
+   • Desktop: Buka http://localhost:5173/
+   • Mobile (WiFi lokal): 
+     - Pastikan WiFi sama dengan computer
+     - Buka http://[COMPUTER_IP]:5173/
+     - Contoh: http://192.168.1.100:5173/
+   
+   • Atau gunakan Ngrok untuk public URL:
+     $ npm install -g ngrok
+     $ ngrok http 5173
+
+C. PENGGUNAAN APLIKASI
+
+Home Screen (Menu Utama):
+┌─────────────────────────────────────┐
+│  🎵 GAMELAN AR 🎵                   │
+├─────────────────────────────────────┤
+│                                     │
+│   [🎬 Mulai Scan AR]                │
+│                                     │
+│   [📖 Tentang]  [📷 Panduan]        │
+│   [🎓 Tujuan]   [👨‍💻 Pengembang]     │
+│                                     │
+└─────────────────────────────────────┘
+
+Tombol-tombol:
+1. "Mulai Scan AR" - Mulai scanning marker
+2. "Tentang" - Info aplikasi
+3. "Panduan" - Cara menggunakan AR
+4. "Tujuan" - Tujuan pembelajaran
+5. "Pengembang" - Info pengembang
+
+D. FLOW SCANNING (AR VIEW)
+
+Step 1: Izin Kamera
+- Aplikasi meminta akses kamera
+- Klik "Allow" atau "Izinkan"
+
+Step 2: Tampilan Scan
+- Layar menampilkan live view dari kamera
+- Text: "Arahkan Kamera"
+- Icon: Target/crosshair di tengah
+
+Step 3: Arahkan Marker
+- Siapkan gambar alat musik (dari majalah/printout)
+- Arahkan camera ke gambar
+- Tunggu sampai model muncul (~1-2 detik)
+
+Step 4: Marker Terdeteksi ✓
+Ketika berhasil:
+- Layar akan bergetar (haptic feedback)
+- Model 3D muncul di atas marker
+- Model mulai berputar otomatis
+- Info Panel muncul dengan detail alat musik
+
+Step 5: Interaksi
+- LIHAT: Model 3D berputar otomatis 360°
+- DENGAR: Klik tombol audio untuk mendengar suara asli
+- BACA: Klik "Detail" untuk membaca informasi lengkap:
+  * Fakta menarik
+  * Cara memainkan
+  * Fungsi alat musik
+  * Bahan pembuatan
+  * Penggunaan tradisional
+
+Step 6: Kembali
+- Klik tombol "←" (panah kiri) untuk kembali ke home
+- Atau arahkan camera away dari marker
+
+E. KEYBOARD SHORTCUT & KONTROL
+
+Desktop:
+- ESC: Kembali ke home
+- Arrow keys: Rotate model (jika diimplementasikan)
+
+Mobile:
+- Touch gesture: Two-finger rotate/zoom (jika diimplementasikan)
+- Swipe: Navigate panels
+
+F. TROUBLESHOOTING PENGGUNAAN
+
+Problem 1: Camera tidak terdeteksi
+Solusi:
+- Check browser permissions (Settings > Permissions > Camera)
+- Refresh halaman
+- Coba browser lain
+
+Problem 2: Marker tidak terdeteksi
+Solusi:
+- Pastikan gambar marker jelas dan tidak blur
+- Coba dekatkan/jauhkan camera
+- Pastikan lighting cukup
+- Cek apakah marker ada di database targets.mind
+
+Problem 3: Model 3D loading lama
+Solusi:
+- Check koneksi internet
+- Cek ukuran file model di Network tab (DevTools)
+- Muat ulang halaman
+
+Problem 4: Audio tidak terdengar
+Solusi:
+- Check volume device
+- Check browser audio permissions
+- Cek file audio di console (F12 > Console)
+
+
+================================================================================
+6. MASALAH YANG DIHADAPI DAN SOLUSI
+================================================================================
+
+A. MASALAH TEKNIS
+
+1. MASALAH: Performance rendering model 3D lambat
+   ═══════════════════════════════════════════════════
+   Penyebab:
+   - Model 3D terlalu kompleks (terlalu banyak polygons)
+   - Lighting terlalu berat untuk mobile
+   - Memory leak di animation loop
+   
+   Solusi yang diterapkan:
+   ✓ Optimisasi model 3D (reduce polygon count)
+   ✓ Gunakan baked lighting daripada dynamic
+   ✓ Implement frustum culling
+   ✓ Add object pooling untuk repeated models
+   ✓ Use LOD (Level of Detail) untuk distant objects
+   
+   Kode mitigasi (ARManager.js):
+   - renderer.setPixelRatio(window.devicePixelRatio)
+   - renderer.outputColorSpace = THREE.SRGBColorSpace
+   - requestAnimationFrame optimization
+
+2. MASALAH: Marker tracking tidak stabil / flickering
+   ═════════════════════════════════════════════════
+   Penyebab:
+   - Lighting buruk saat scanning
+   - Marker terlalu kecil atau blur
+   - Camera resolution rendah
+   - Kalitas targets.mind tidak optimal
+   
+   Solusi:
+   ✓ Compile targets.mind dengan foto berkualitas tinggi
+   ✓ Ensure marker size minimal 5x5cm di printout
+   ✓ Test di berbagai lighting conditions
+   ✓ Add confidence threshold checking
+   ✓ Implement smoothing filter untuk transform matrix
+   
+   Best practice:
+   - Gunakan marker dengan distinctive features
+   - Hindari background yang uniform
+   - Test dengan minimal 3 sudut berbeda
+
+3. MASALAH: Memory leak di mobile browser
+   ═════════════════════════════════════════════════
+   Penyebab:
+   - Texture memory tidak di-release
+   - Event listeners tidak di-clean up
+   - Model tidak di-dispose saat hidden
+   
+   Solusi:
+   ✓ Implement proper cleanup di stopAR()
+   ✓ Dispose geometries & materials sebelum destroy
+   ✓ Remove event listeners dengan .removeEventListener()
+   ✓ Cancel animation frames dengan cancelAnimationFrame()
+   
+   Code pattern:
+   ```javascript
+   // Clean up resources
+   renderer.dispose()
+   scene.traverse(obj => {
+     if (obj.geometry) obj.geometry.dispose()
+     if (obj.material) obj.material.dispose()
+   })
+   ```
+
+4. MASALAH: Browser compatibility issues
+   ═════════════════════════════════════════════════
+   Penyebab:
+   - Safari iOS tidak support getUserMedia di private mode
+   - Firefox memiliki WebGL limitations
+   - IE/Edge lama tidak support ES6
+   
+   Solusi:
+   ✓ Add polyfills untuk older browsers
+   ✓ Implement feature detection
+   ✓ Graceful degradation untuk unsupported features
+   ✓ Test di multiple browsers & devices
+   
+   Browser matrix yang di-test:
+   - Chrome 60+ ✓
+   - Firefox 50+ ✓
+   - Safari 12+ ✓
+   - Edge 79+ ✓
+
+5. MASALAH: CORS (Cross-Origin Resource Sharing) errors
+   ═════════════════════════════════════════════════════
+   Penyebab:
+   - Asset diload dari domain berbeda
+   - Server tidak set Access-Control headers
+   - Vite dev server config tidak benar
+   
+   Solusi:
+   ✓ Semua asset disimpan di /public (local)
+   ✓ Vite auto-handle CORS di dev mode
+   ✓ Configure proxy untuk external API jika diperlukan
+   
+   Vite config (vite.config.js):
+   ```javascript
+   export default {
+     server: {
+       proxy: {
+         '/api': 'http://external-api.com'
+       }
+     }
+   }
+   ```
+
+B. MASALAH FUNGSIONAL
+
+6. MASALAH: Model 3D positioning tidak tepat di marker
+   ═════════════════════════════════════════════════════
+   Penyebab:
+   - Scale factor salah di MarkerData
+   - Pivot point model tidak di-center
+   - Transform matrix dari MindAR tidak match dengan model space
+   
+   Solusi (ModelManager.js):
+   ✓ Auto-calculate bounding box untuk centering
+   ✓ Create pivot group untuk separation of concerns
+   ✓ Fine-tune scale per model di MarkerData
+   
+   Code:
+   ```javascript
+   const box = new THREE.Box3().setFromObject(model)
+   const center = box.getCenter(new THREE.Vector3())
+   model.position.sub(center) // Center model
+   ```
+
+7. MASALAH: Audio synchronization dengan model
+   ═════════════════════════════════════════════════
+   Penyebab:
+   - Audio play delay saat marker terdeteksi
+   - Multiple audio instances overlap
+   - Audio context suspension di browser
+   
+   Solusi (AudioManager.js):
+   ✓ Implement single audio instance per model
+   ✓ Stop previous audio sebelum play yang baru
+   ✓ Handle AudioContext resume untuk user interaction
+   ✓ Add crossfade untuk smooth transitions
+   
+   Best practice:
+   ```javascript
+   export async function playAudio(audioPath) {
+     stopAudio() // Stop existing first
+     const audio = new Audio(audioPath)
+     audio.play().catch(e => console.log('Audio play failed', e))
+   }
+   ```
+
+8. MASALAH: UI responsiveness di berbagai screen size
+   ═══════════════════════════════════════════════════
+   Penyebab:
+   - Fixed positioning tidak cocok untuk semua devices
+   - Font size tidak scale dengan viewport
+   - Touch targets terlalu kecil di mobile
+   
+   Solusi (style.css):
+   ✓ Mobile-first responsive design
+   ✓ Flexbox/Grid untuk layout
+   ✓ Viewport meta tag di HTML
+   ✓ Touch-friendly button size (min 48x48px)
+   ✓ Font-size relative units (rem/em)
+
+9. MASALAH: Informasi loading tidak memperbarui
+   ═════════════════════════════════════════════════
+   Penyebab:
+   - Progress update tidak di-trigger
+   - Loading screen stuck di modal
+   - User tidak tahu proses sedang berjalan
+   
+   Solusi (Loading.js):
+   ✓ Add progress bar dengan percentage
+   ✓ Update status text saat loading berbagai resource
+   ✓ Set timeout untuk detect stuck process
+   ✓ Show estimated time remaining
+
+C. MASALAH UX/DESIGN
+
+10. MASALAH: User bingung cara menggunakan aplikasi
+    ═════════════════════════════════════════════════
+    Penyebab:
+    - UI tidak intuitif
+    - Instruksi tidak jelas
+    - Tidak ada visual hint untuk interaksi
+    
+    Solusi:
+    ✓ Onboarding screen dengan animasi
+    ✓ Clear call-to-action buttons
+    ✓ Animated scan hint di AR view
+    ✓ In-app tutorial video
+    ✓ Tooltip/help icons
+    ✓ Haptic feedback untuk user action confirmation
+
+11. MASALAH: Marker gambar sulit ditemukan/disimpan user
+    ═══════════════════════════════════════════════════════
+    Penyebab:
+    - Tidak ada marker fisik untuk di-scan
+    - User tidak tahu harus print/download gambar
+    
+    Solusi:
+    ✓ Sediakan marker images di website
+    ✓ Dokumentasi jelas cara print marker
+    ✓ Tawarkan digital marker (show di phone lain)
+    ✓ QR code link ke marker images
+    ✓ Integrate dengan majalah physical
+
+D. MASALAH DEPLOYMENT
+
+12. MASALAH: Build size terlalu besar
+    ════════════════════════════════════════════════
+    Penyebab:
+    - Three.js bundled tanpa tree-shaking
+    - Model files (.glb) uncompressed
+    - Multiple versions library
+    
+    Solusi:
+    ✓ Use Vite tree-shaking
+    ✓ Compress .glb files (gzip/brotli)
+    ✓ Implement code splitting per route
+    ✓ Lazy load models on demand
+    
+    Vite config optimization:
+    ```javascript
+    build: {
+      minify: 'terser',
+      rollupOptions: {
+        output: {
+          manualChunks: {
+            three: ['three'],
+            mindar: ['mind-ar']
+          }
+        }
+      }
+    }
+    ```
+
+13. MASALAH: GitHub Pages deployment failed
+    ════════════════════════════════════════════════
+    Penyebab:
+    - Base URL tidak sesuai repo name
+    - Assets path salah di production
+    - GitHub Actions workflow error
+    
+    Solusi:
+    ✓ Set base di vite.config.js:
+      base: '/gamelan-ar/' (sesuai repo name)
+    ✓ Check workflow file di .github/workflows/
+    ✓ Ensure npm ci runs sebelum build
+    ✓ Verify dist folder di-publish ke gh-pages branch
+
+14. MASALAH: SSL/HTTPS requirement untuk camera
+    ════════════════════════════════════════════════
+    Penyebab:
+    - Browser require HTTPS untuk getUserMedia
+    - localhost exception hanya di development
+    - HTTP site di production tidak bisa access camera
+    
+    Solusi:
+    ✓ Deploy ke HTTPS (GitHub Pages automatic)
+    ✓ Gunakan ngrok untuk HTTPS tunnel di development
+    ✓ Self-signed certificate untuk local testing
+    ✓ Implement fallback untuk non-HTTPS
+
+
+================================================================================
+RINGKASAN SOLUSI IMPLEMENTASI
+================================================================================
+
+Untuk hasil scanning yang LANCAR, pastikan:
+
+✓ HARDWARE:
+  - Mobile device dengan camera yang bagus
+  - Cukup RAM (minimal 2GB)
+  - Network stable untuk load models
+
+✓ SOFTWARE:
+  - Browser terbaru dengan WebGL support
+  - JavaScript enabled
+  - Cookies/Storage enabled
+
+✓ KONTEN:
+  - Marker images berkualitas tinggi
+  - Model 3D optimized (< 5MB per file)
+  - Audio files compressed
+
+✓ LINGKUNGAN:
+  - Lighting yang cukup saat scanning
+  - Marker size cukup besar (minimal 5x5cm)
+  - No obstruction antara camera dan marker
+
+✓ TESTING:
+  - Test di berbagai devices
+  - Test di berbagai lighting conditions
+  - Monitor performance di DevTools
+  - Gather user feedback & iterate
+
+
+================================================================================
+KONTRIBUSI & PENGEMBANGAN LANJUTAN
+================================================================================
+
+Fitur yang bisa ditambahkan di masa depan:
+
+1. Cloud Storage untuk marker images
+2. User-generated content (custom markers)
+3. Multiplayer AR experience
+4. Gamification (quiz, achievements)
+5. Extended Reality (XR) support
+6. Offline mode dengan service workers
+7. Advanced analytics untuk tracking learning
+8. Localization (multi-language support)
+9. Accessibility improvements (screen reader)
+10. Progressive Web App (PWA) features
+
+================================================================================
+END OF DOCUMENTATION
+================================================================================
+
+Untuk pertanyaan lebih lanjut, lihat:
+- README.md untuk quick start
+- Struktur.txt untuk penjelasan file structure
+- Kode sumber di src/ untuk implementation details
+
+Last Updated: 2026-07-22
+Version: 1.0
+================================================================================

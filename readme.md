@@ -41,3 +41,4 @@ npm run preview
 - **Catatan:**
 	- Project ini menggunakan Vite; hasil produksi ada di folder `dist` setelah `npm run build`.
 	- Jika ingin domain khusus, konfigurasikan di pengaturan GitHub Pages atau Netlify.
+
